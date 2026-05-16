@@ -25,11 +25,11 @@ def write_csv(results, output_path):
                     )
 
 def license_complies_format(text):
-    if len(text) < 3 or len(text) > 10:
+    if len(text) < 5 or len(text) > 10:
         return False
     
     # Regex yang lebih fleksibel untuk TNKB Indonesia
-    pattern = r'^[A-Z0-9]{1,2}[0-9A-Z]{1,4}[A-Z0-9]{0,3}$'
+    pattern = r'^[A-Z]{1,2}[1-9][0-9]{0,3}[A-Z]{1,3}$'
     
     if re.match(pattern, text):
         return True

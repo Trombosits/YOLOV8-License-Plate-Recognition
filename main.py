@@ -9,11 +9,11 @@ result = {}
 motion_tracker = Sort()
 
 # Models
-models = YOLO('yolov8n.pt')
+models = YOLO('yolov8n.pt') 
 license_plate_detector = YOLO('./models/license_plate_detector.pt')
 
 # Video
-vid = cv2.VideoCapture('./sample3.mp4')
+vid = cv2.VideoCapture('./cutsample.mov')
 kendaraan = [2, 3, 5, 7]
 
 frame_number = -1
@@ -50,6 +50,8 @@ while ret:
 
     for plat_box in plat_nomor_preds.boxes.data.tolist():
         x1, y1, x2, y2, score, class_id = plat_box
+        if score < 0.5 :
+            continue
         
         # Penyocokan Plat Nomor ke Kendaraan
         xcar1, ycar1, xcar2, ycar2, car_id = get_car(plat_box, track_id)
@@ -66,6 +68,10 @@ while ret:
             continue
 
         # --- 5. Process Plat Nomor ---
+        # 1. Lakukan enhancement/penajaman pada gambar berwarna (BGR) TERLEBIH DAHULU
+        crop_plat_nomor = cv2.detailEnhance(crop_plat_nomor, sigma_s=10, sigma_r=0.15)
+        
+        # 2. Setelah tajam, baru ubah ke Grayscale untuk diproses OCR
         crop_gray = cv2.cvtColor(crop_plat_nomor, cv2.COLOR_BGR2GRAY)
         
         # Membaca plat nomor
